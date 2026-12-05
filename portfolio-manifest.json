@@ -91,7 +91,7 @@
         {
           "name": "clawgs",
           "url": "https://github.com/build000r/clawgs",
-          "description": "terminal-native ai log analysis. stream, tag, and query shell output with llms."
+          "description": "turn claude code and codex transcripts into stable json snapshots, and stream changed agent thoughts from tmux panes as ndjson."
         },
         {
           "name": "etcha",

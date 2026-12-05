@@ -36,7 +36,7 @@ linked entries point at public pages/repos; unlinked entries are private or oper
 
 ### open source
 
-**[clawgs](https://github.com/build000r/clawgs)** -- terminal-native ai log analysis. stream, tag, and query shell output with llms.
+**[clawgs](https://github.com/build000r/clawgs)** -- turn claude code and codex transcripts into stable json snapshots, and stream changed agent thoughts from tmux panes as ndjson.
 
 **[etcha](https://github.com/build000r/etcha)** -- turn a prompt into an etch a sketch tape. macos native, swift 6.
 
@@ -68,7 +68,8 @@ README portfolio block, validates public README links, and fails when an
 unlinked entry is missing an explicit policy reason.
 
 To update the portfolio, edit `portfolio-manifest.json`, render the block with
-`python3 scripts/check_portfolio_readme.py --render-portfolio`, update
+`python3 scripts/check_portfolio_readme.py --render-portfolio` (it prints to
+stdout; paste the output over the README block above this section), update
 `portfolio-link-policy.json` when link status changes, and compare the affected
 public buildooor.com page by hand before publishing a claim that points there.
 
@@ -78,7 +79,9 @@ public buildooor.com page by hand before publishing a claim that points there.
 make check
 ```
 
-This validates that `portfolio-manifest.json` renders the README portfolio
-block, validates public README links, and requires every unlinked portfolio
-entry to be listed in `portfolio-link-policy.json` with an explicit
-private/internal reason.
+This runs the checker's unit tests, then validates that
+`portfolio-manifest.json` renders the README portfolio block, fetches every
+public README link, and requires every unlinked portfolio entry to be listed in
+`portfolio-link-policy.json` with an explicit private/internal reason.
+`python3 scripts/check_portfolio_readme.py --offline` runs the same checks
+without fetching links.
